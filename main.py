@@ -9,14 +9,16 @@ from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser
+import subprocess
+
 
 load_dotenv()
 
 # Configuration
-OPENAI_API_KEY = os.getenv("OPENAI_KEY") # Replace with your actual key
-DATA_PATH = "data"
+OPENAI_API_KEY = os.getenv("OPENAI_KEY") 
+DATA_PATH = "nse_pdfs"
 CHROMA_PATH = "chroma_db"
-MODEL_NAME = "gpt-4-turbo"  # or "gpt-3.5-turbo"
+MODEL_NAME = "gpt-4-turbo"  
 
 # Set OpenAI API key
 os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
@@ -40,6 +42,7 @@ def split_documents(documents):
     return chunks
 
 def create_vector_store(chunks):
+
     """Create and persist vector store"""
     embeddings = OpenAIEmbeddings()
     vector_store = Chroma.from_documents(
@@ -78,7 +81,7 @@ def initialize_rag_chain(vector_store):
     return rag_chain
 
 def main():
-    # Create data directory if it doesn't exist
+ 
     os.makedirs(DATA_PATH, exist_ok=True)
     
     # Load and process documents
